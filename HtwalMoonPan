@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Htwal Moon Pan ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #ffe8f1, #f8b5d0, #fff0f6);
+    font-family: Georgia, serif;
+    color: #96365e;
+    padding: 24px;
+    overflow-x: hidden;
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 460px);
+    text-align: center;
+    padding: 36px 22px;
+    background: #fff9fbd9;
+    border: 1px solid white;
+    border-radius: 32px;
+    box-shadow: 0 20px 70px #a83e6329;
+    backdrop-filter: blur(12px);
+}
+
+.moon {
+    font-size: 54px;
+    animation: pulse 2s infinite;
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 44px);
+    margin: 14px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.small {
+    font: 12px sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.date {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #edb2ca;
+    border-radius: 30px;
+}
+
+.counter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 24px 0;
+}
+
+.counter div {
+    background: #fce4ee;
+    border-radius: 14px;
+    padding: 12px 2px;
+}
+
+.counter b {
+    display: block;
+    font: bold 23px sans-serif;
+}
+
+.counter span {
+    font: 11px sans-serif;
+}
+
+button {
+    border: 0;
+    border-radius: 30px;
+    background: #c94d80;
+    color: white;
+    padding: 15px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px #c94d8040;
+}
+
+button:focus-visible {
+    outline: 3px solid #96365e;
+    outline-offset: 4px;
+}
+
+#letter {
+    margin-top: 20px;
+    animation: appear .7s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: float linear infinite;
+    color: #e77aa5;
+    opacity: .5;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-115vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+    .heart {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="moon">🌙🌸</div>
+
+    <div class="small">
+        To my favorite person
+    </div>
+
+    <h1>Htwal Moon Pan</h1>
+
+    <p>
+        Of all the beautiful things in this world,
+        <br>
+        my favorite is you.
+    </p>
+
+    <div class="date">
+        ♡ January 1, 2027 ♡
+    </div>
+
+    <p>The beginning of our love story</p>
+
+    <div class="counter">
+
+        <div>
+            <b id="d">00</b>
+            <span>Days</span>
+        </div>
+
+        <div>
+            <b id="h">00</b>
+            <span>Hours</span>
+        </div>
+
+        <div>
+            <b id="m">00</b>
+            <span>Minutes</span>
+        </div>
+
+        <div>
+            <b id="s">00</b>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+    <button id="open" aria-expanded="false">
+        Open my heart 💌
+    </button>
+
+    <section id="letter" hidden>
+
+        <h2>My beautiful moon ♡</h2>
+
+        <p>
+            January 1 will always be special to me,
+            because it's the day our love story began.
+            Thank you for choosing me.
+            I hope we make countless beautiful
+            memories together.
+        </p>
+
+        <p>
+            In a world full of colors,
+            you are my favorite shade of pink.
+        </p>
+
+        <strong>
+            I love you, Htwal Moon Pan. 💗
+        </strong>
+
+    </section>
+
+    <p class="small" style="margin-top:28px">
+        With love, always ♡
+    </p>
+
+</main>
+
+<script>
+
+// Love Counter
+const start = new Date(
+    '2027-01-01T12:00:00+06:30'
+).getTime();
+
+function tick() {
+
+    let t = Math.max(
+        0,
+        Math.floor((Date.now() - start) / 1000)
+    );
+
+    const values = [
+        ['d', Math.floor(t / 86400)],
+        ['h', Math.floor(t / 3600) % 24],
+        ['m', Math.floor(t / 60) % 60],
+        ['s', t % 60]
+    ];
+
+    for (const [id, n] of values) {
+        document.getElementById(id).textContent =
+            String(n).padStart(2, '0');
+    }
+}
+
+tick();
+setInterval(tick, 1000);
+
+// Surprise Love Letter
+const btn = document.getElementById('open');
+const letter = document.getElementById('letter');
+
+btn.onclick = () => {
+
+    letter.hidden = !letter.hidden;
+
+    btn.setAttribute(
+        'aria-expanded',
+        String(!letter.hidden)
+    );
+
+    btn.textContent = letter.hidden
+        ? 'Open my heart 💌'
+        : 'Close letter ♡';
+};
+
+// Floating Hearts & Flowers
+for (let i = 0; i < 22; i++) {
+
+    let e = document.createElement('span');
+
+    e.className = 'heart';
+
+    e.textContent = i % 3 === 0 ? '🌸' : '♡';
+
+    e.style.cssText = `
+        left: ${Math.random() * 100}%;
+        font-size: ${14 + Math.random() * 24}px;
+        animation-duration: ${7 + Math.random() * 9}s;
+        animation-delay: ${-Math.random() * 15}s;
+    `;
+
+    e.setAttribute('aria-hidden', 'true');
+
+    document.body.append(e);
+}
+
+</script>
+
+</body>
+</html>
